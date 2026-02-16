@@ -1,0 +1,31 @@
+{
+  "posts": [
+    {
+      "id": "1",
+      "slug": "solar-dehydration-ghana",
+      "title": "Why solar dehydration works in Ghana",
+      "excerpt": "Harnessing the sun to preserve crops and support farmers—how our technology fits Ghana's climate and market.",
+      "date": "2024-11-15",
+      "category": "Technology",
+      "body": "Ghana's climate offers strong, consistent sunshine for much of the year, making it ideal for solar-powered dehydration. Unlike grid-dependent or diesel-run dryers, our units run entirely on solar energy, so farmers and processors in off-grid areas can still preserve surplus produce without fuel costs or emissions.\n\nWe use low-temperature drying to protect nutrients and flavor. The process extends shelf life from days to months, turning seasonal gluts into stable, export-ready products. For cooperatives and smallholders, that means less waste and a reliable secondary market when fresh prices are low.\n\nOur experience in the Ashanti and Northern regions has shown that when collection, quality control, and drying are aligned with harvest cycles, solar dehydration scales well. We continue to invest in training and equipment so more communities can benefit from the same approach."
+    },
+    {
+      "id": "2",
+      "slug": "reducing-post-harvest-loss",
+      "title": "Reducing post-harvest loss: what we've learned",
+      "excerpt": "Lessons from the field on timing, quality, and partnerships that help turn surplus into value.",
+      "date": "2024-10-20",
+      "category": "Impact",
+      "body": "Post-harvest loss remains one of the biggest challenges in Ghana's agricultural sector. Through our work with farmer cooperatives and collection networks, we've learned that timing, communication, and clear quality standards make the biggest difference.\n\nCollecting at the right moment—when surplus is identified but before spoilage sets in—requires strong relationships with farmers and aggregators. We agree on pricing and volume in advance where possible, and we run simple quality checks at the farm gate so everyone knows what will be accepted.\n\nSorting and grading before drying are essential. Rejecting damaged or overripe produce protects the quality of the final product and builds trust with buyers. We also document each batch for traceability, which matters more every year for both local and export markets.\n\nFinally, solar dehydration only adds value if the dried product reaches a buyer. We work with offtakers and food manufacturers so that preserved crops have a clear path to market. Reducing loss is not just about technology; it's about linking farmers to demand."
+    },
+    {
+      "id": "3",
+      "slug": "export-quality-dried-products",
+      "title": "Export-quality dried products: what buyers look for",
+      "excerpt": "Traceability, consistency, and documentation—what matters for B2B and international buyers.",
+      "date": "2024-09-10",
+      "category": "Markets",
+      "body": "Buyers of dried ingredients—whether food manufacturers, wholesalers, or retailers—increasingly expect traceability, consistent quality, and proper documentation. Here's what we've learned from supplying domestic and export markets.\n\nTraceability means knowing the origin of each batch: where it was grown, when it was harvested, and how it was processed. We assign batch codes and keep records so that any bag or box can be linked back to the source. That builds confidence and supports compliance with food safety and customs requirements.\n\nConsistency in moisture, particle size, color, and flavor is critical. We define specifications with buyers and control our drying and processing to meet them. Regular testing and certificates of analysis help verify that every shipment matches the agreed standards.\n\nDocumentation often makes or breaks an export order. We provide invoices, packing lists, certificates of analysis, and any required phytosanitary or origin documentation. Investing in clear, accurate paperwork has opened doors to buyers who need to meet strict regulatory and corporate requirements.\n\nFor B2B and international buyers, reliability is as important as quality. On-time delivery, clear communication, and the ability to scale volume when needed have been key to long-term partnerships."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "partners": [
+    { "id": "1", "name": "Ministry of Food & Agriculture", "logo": null },
+    { "id": "2", "name": "Ghana Export Promotion Authority", "logo": null },
+    { "id": "3", "name": "CSIR", "logo": null },
+    { "id": "4", "name": "Farmer Cooperatives", "logo": null },
+    { "id": "5", "name": "Solar Energy Partners", "logo": null },
+    { "id": "6", "name": "International Buyers", "logo": null }
+  ]
+}

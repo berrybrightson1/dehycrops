@@ -1,0 +1,13 @@
+{
+  "categories": ["Solar Systems", "Processing", "Packaging", "Exhibitions"],
+  "images": [
+    { "id": "1", "src": "/images/gallery/solar-1.jpg", "category": "Solar Systems", "alt": "Solar dehydration system" },
+    { "id": "2", "src": "/images/gallery/solar-2.jpg", "category": "Solar Systems", "alt": "Solar panels installation" },
+    { "id": "3", "src": "/images/gallery/processing-1.jpg", "category": "Processing", "alt": "Crop processing facility" },
+    { "id": "4", "src": "/images/gallery/processing-2.jpg", "category": "Processing", "alt": "Dehydration process" },
+    { "id": "5", "src": "/images/gallery/packaging-1.jpg", "category": "Packaging", "alt": "Product packaging" },
+    { "id": "6", "src": "/images/gallery/packaging-2.jpg", "category": "Packaging", "alt": "Export packaging" },
+    { "id": "7", "src": "/images/gallery/exhibition-1.jpg", "category": "Exhibitions", "alt": "Trade exhibition" },
+    { "id": "8", "src": "/images/gallery/exhibition-2.jpg", "category": "Exhibitions", "alt": "Industry event" }
+  ]
+}

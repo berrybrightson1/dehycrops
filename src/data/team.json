@@ -1,0 +1,58 @@
+{
+  "team": [
+    {
+      "id": "1",
+      "name": "Francis Boampong",
+      "role": "Founder & CEO",
+      "bio": "Francis brings expertise in Statistics, Data Science, and Solar Energy. He leads Dehy Crops' strategic vision and technology roadmap, driving innovation in solar-powered agricultural processing.",
+      "expertise": ["Stats & Data Science", "Solar Energy"],
+      "image": "/images/team/francis-boampong.jpg"
+    },
+    {
+      "id": "2",
+      "name": "Francis Mensah",
+      "role": "Co-Founder & COO",
+      "bio": "Francis oversees operations and project delivery. With a strong background in Economics and Project Management, he ensures efficient scaling and farmer partnership programs.",
+      "expertise": ["Economics", "Project Management"],
+      "image": "/images/team/francis-mensah.jpg"
+    },
+    {
+      "id": "3",
+      "name": "Gloria E. Amuasi",
+      "role": "Co-Founder & CFO",
+      "bio": "Gloria manages financial strategy and sustainability reporting. Her expertise in Finance and Sustainability drives responsible growth and impact measurement.",
+      "expertise": ["Finance", "Sustainability"],
+      "image": "/images/team/gloria-amuasi.jpg"
+    },
+    {
+      "id": "4",
+      "name": "Serwaa Akoto Owusu",
+      "role": "HR Manager",
+      "bio": "Serwaa leads human resources and organizational development. Her background in Public Health and Sustainability informs our people-first approach to agricultural innovation.",
+      "expertise": ["Public Health", "Sustainability"],
+      "image": "/images/team/serwaa-akoto.jpg"
+    },
+    {
+      "id": "5",
+      "name": "Patience Agbedor",
+      "role": "Technical Advisor",
+      "bio": "Patience provides technical guidance drawing on extensive experience at CSIR (Council for Scientific and Industrial Research). She ensures our dehydration processes meet scientific and quality standards.",
+      "expertise": ["CSIR Experience", "Research"],
+      "image": "/images/team/patience-agbedor.jpg"
+    }
+  ],
+  "mentors": [
+    {
+      "id": "m1",
+      "name": "Matt Bowman",
+      "role": "Mentor",
+      "bio": "Strategic guidance and industry connections."
+    },
+    {
+      "id": "m2",
+      "name": "Dr. Shawn Stoddard",
+      "role": "Mentor",
+      "bio": "Technical and research mentorship."
+    }
+  ]
+}

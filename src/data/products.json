@@ -1,0 +1,40 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "slug": "dried-tomatoes",
+      "name": "Dried Tomatoes",
+      "description": "Sun-dried tomatoes preserved with solar dehydration. Rich in lycopene and umami flavor.",
+      "fullWriteup": "Sun-dried tomatoes preserved with solar dehydration. Rich in lycopene and umami flavor. We source surplus and second-grade tomatoes at harvest and dry them in our solar units, locking in nutrients and extending shelf life for domestic and export markets. Ideal for food manufacturers, restaurants, and retail.",
+      "image": "/images/products/dried-tomatoes.webp",
+      "category": "Vegetables"
+    },
+    {
+      "id": "2",
+      "slug": "dried-okra",
+      "name": "Dried Okra",
+      "description": "Crispy dehydrated okra perfect for snacks and cooking. Retains nutrients and shelf-stable.",
+      "fullWriteup": "Crispy dehydrated okra perfect for snacks and cooking. Retains nutrients and shelf-stable. Our solar-dried okra is produced from fresh okra at peak harvest, with no additives. Suitable for rehydration in stews, snacks, and value-added products. Export quality with consistent moisture and color.",
+      "image": "/images/products/dried-okra.webp",
+      "category": "Vegetables"
+    },
+    {
+      "id": "3",
+      "slug": "chili-flakes",
+      "name": "Chili Flakes",
+      "description": "Premium chili flakes with consistent heat and flavor. Ideal for B2B and food service.",
+      "fullWriteup": "Premium chili flakes with consistent heat and flavor. Ideal for B2B and food service. We dry and flake chilies in-house with full traceability and batch documentation. Buyers get reliable heat levels and color for sauces, seasonings, and food manufacturing. Certificates of analysis available.",
+      "image": "/images/products/chili-flakes.webp",
+      "category": "Spices"
+    },
+    {
+      "id": "4",
+      "slug": "onion-garlic",
+      "name": "Onion & Garlic Flakes",
+      "description": "Convenient dried onion and garlic flakes. Export quality, long shelf life.",
+      "fullWriteup": "Convenient dried onion and garlic flakes. Export quality, long shelf life. Our flakes are produced from fresh bulbs, dried at low temperature to preserve flavor and aroma. Used in food processing, restaurants, and retail. Full documentation and custom packaging available for B2B orders.",
+      "image": "/images/products/onion-garlic.webp",
+      "category": "Spices"
+    }
+  ]
+}

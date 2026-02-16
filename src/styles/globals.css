@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --dehy-green: #1a4d2e;
+    --dehy-green-logo: #1e6c2d;
+    --dehy-lime: #8cc63f;
+    --dehy-lime-dark: #6b9e30;
+    --dehy-light-green: #4f6f52;
+    --dehy-crops-green: #4f9c5b;
+    --dehy-brown: #b0926a;
+    --dehy-cream: #faf7f0;
+    --dehy-orange: #e85c0d;
+    --scrollbar-width: 8px;
+    --scrollbar-track: #f0ebe3;
+    --scrollbar-thumb: #b0926a;
+    --scrollbar-thumb-hover: #1a4d2e;
+  }
+
+  * {
+    @apply border-dehy-brown/20;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-dehy-cream text-dehy-green antialiased;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-widest;
+    color: var(--dehy-lime);
+  }
+
+  .heading-display {
+    @apply font-bold tracking-tight-display;
+  }
+
+  /* Custom scrollbar - thin, branded */
+  ::-webkit-scrollbar {
+    width: var(--scrollbar-width);
+    height: var(--scrollbar-width);
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--dehy-lime);
+  }
+
+  /* Custom selection - high contrast on light and dark backgrounds */
+  ::selection {
+    background: rgba(140, 198, 63, 0.4);
+    color: #0d2e1a;
+  }
+
+  ::-moz-selection {
+    background: rgba(140, 198, 63, 0.4);
+    color: #0d2e1a;
+  }
+
+  /* Footer and dark green areas: brighter highlight for visibility */
+  footer::selection,
+  .bg-dehy-green ::selection,
+  [data-dark-bg]::selection {
+    background: rgba(250, 247, 240, 0.95);
+    color: #0d2e1a;
+  }
+
+  footer::-moz-selection,
+  .bg-dehy-green ::-moz-selection,
+  [data-dark-bg]::-moz-selection {
+    background: rgba(250, 247, 240, 0.95);
+    color: #0d2e1a;
+  }
+
+  /* Custom focus ring */
+  :focus-visible {
+    @apply outline-none ring-2 ring-dehy-green ring-offset-2 ring-offset-dehy-cream;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

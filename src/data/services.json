@@ -1,0 +1,36 @@
+{
+  "services": [
+    {
+      "id": "1",
+      "title": "Solar Crop Dehydration",
+      "description": "State-of-the-art solar-powered preservation technology that extends shelf life while maintaining nutritional value.",
+      "outcome": "Result: 2+ months shelf life. Zero grid dependency.",
+      "icon": "Sun",
+      "fullWriteup": "Our solar crop dehydration service uses 100% solar energy to remove moisture from fresh produce at low temperatures. This preserves vitamins, minerals, and flavor while extending shelf life from days to months. We work with tomatoes, okra, chili, onions, garlic, and other crops. Each batch is tracked from farm to final product. Whether you are a farmer with surplus or a buyer seeking traceable solar-dried ingredients, we can tailor capacity and product form to your needs."
+    },
+    {
+      "id": "2",
+      "title": "Agricultural Processing",
+      "description": "Transformation of fresh crops into premium dehydrated products ready for domestic and international markets.",
+      "outcome": "Slices, flakes, powders—to your specification.",
+      "icon": "Leaf",
+      "fullWriteup": "We turn fresh harvests into premium dehydrated products that meet domestic and international standards. Our processing covers sorting, cutting, drying, and packaging with a focus on quality and traceability. We produce slices, flakes, and powders to buyer specifications. Every batch is documented with origin and processing parameters. We scale our processing to match your volume and timeline while keeping quality consistent."
+    },
+    {
+      "id": "3",
+      "title": "Bulk Supply & Export",
+      "description": "Reliable bulk supply for wholesalers and distributors. Export-quality packaging and documentation.",
+      "outcome": "Export docs and certificates of analysis included.",
+      "icon": "Package",
+      "fullWriteup": "We supply bulk quantities of solar-dried ingredients to wholesalers, distributors, and food manufacturers. All products are packed in food-grade packaging suitable for domestic and export. Export orders include batch codes, origin, best-before dates, and certificates of analysis where required. We work with logistics partners for delivery. Contact us for specifications, samples, and pricing."
+    },
+    {
+      "id": "4",
+      "title": "Farmer Partnerships",
+      "description": "Collaborative programs to reduce post-harvest waste. We process your surplus at fair rates.",
+      "outcome": "Fair pricing. Transparent terms. Less waste.",
+      "icon": "Handshake",
+      "fullWriteup": "We partner with farmers and cooperatives to turn surplus produce into value. You can supply to us at harvest; we handle collection, processing, and market access. Our terms are transparent with pricing and volume agreed in advance. We work at harvest time when quality is highest. By partnering with Dehy Crops you reduce post-harvest loss and earn from what would otherwise be waste. Get in touch to discuss volumes, crops, and timing."
+    }
+  ]
+}

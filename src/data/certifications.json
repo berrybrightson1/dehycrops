@@ -1,0 +1,19 @@
+{
+  "certifications": [
+    {
+      "id": "1",
+      "name": "Food safety & quality",
+      "description": "Processes designed to meet food-grade standards for domestic and export markets."
+    },
+    {
+      "id": "2",
+      "name": "Traceability",
+      "description": "Batch tracking from farm to final product for transparency and compliance."
+    },
+    {
+      "id": "3",
+      "name": "Solar-first",
+      "description": "100% solar-powered dehydration—no grid dependency, no emissions."
+    }
+  ]
+}

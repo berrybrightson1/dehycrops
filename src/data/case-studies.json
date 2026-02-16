@@ -1,0 +1,28 @@
+{
+  "caseStudies": [
+    {
+      "id": "1",
+      "title": "Tomato surplus to export-ready product",
+      "location": "Ashanti Region",
+      "outcome": "A farmer cooperative reduced post-harvest loss by 40% and opened a new revenue stream by supplying surplus tomatoes for solar dehydration. Product now sold to regional buyers.",
+      "fullStory": "A farmer cooperative in the Ashanti Region was losing a significant share of its tomato harvest to spoilage and market gluts. After partnering with Dehy Crops, they began supplying surplus and second-grade tomatoes at harvest for solar dehydration.\n\nWithin one season, post-harvest loss dropped by an estimated 40%. The cooperative now earns from produce that would previously have been discarded or sold at very low prices. The dried tomato output is sold to regional buyers and used in local food processing, creating a stable secondary market for the farmers.\n\nKey factors: transparent pricing agreed in advance, collection at the farm gate, and clear communication on quality and volume. The cooperative has since expanded the arrangement to include other crops.",
+      "metric": "40% waste reduction"
+    },
+    {
+      "id": "2",
+      "title": "Consistent supply for international buyer",
+      "location": "B2B partner",
+      "outcome": "A food manufacturer needed traceable, consistent dried ingredients. We provided solar-dried tomatoes and chili flakes with batch documentation and stable quality across orders.",
+      "fullStory": "An international food manufacturer needed a reliable source of solar-dried tomatoes and chili flakes with full traceability and consistent quality. They had struggled with variable quality and incomplete documentation from other suppliers.\n\nDehy Crops provided batch-tracked products with documentation that included origin, harvest period, and processing details. Quality parameters (moisture, particle size, color) were agreed in advance and maintained across multiple orders. We also supported with certificates of analysis and export documentation where required.\n\nThe buyer now sources a growing share of their dried ingredient needs from us. The relationship is built on consistent quality, on-time delivery, and clear communication.",
+      "metric": "Traceable batches"
+    },
+    {
+      "id": "3",
+      "title": "Off-grid preservation for remote farmers",
+      "location": "Northern Ghana",
+      "outcome": "Farmers without reliable grid access used our solar dehydration units to preserve okra and vegetables. Shelf life extended from days to months without fossil fuel or refrigeration.",
+      "fullStory": "In Northern Ghana, a group of farmers had limited access to the grid and cold storage. Fresh okra and leafy vegetables often had to be sold quickly at low prices or lost to spoilage.\n\nDehy Crops supported the group with access to solar dehydration. Using only solar energy, they were able to dry okra and other vegetables at the village level. The dried product could be stored for months and sold when market conditions were better, or used for value-added products.\n\nThe project demonstrated that solar dehydration can work in off-grid areas without diesel or refrigeration. Farmers reported less waste and more stable income. The model is now being considered for replication in other communities.",
+      "metric": "Zero grid dependency"
+    }
+  ]
+}

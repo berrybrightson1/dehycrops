@@ -1,0 +1,34 @@
+{
+  "faqs": [
+    {
+      "id": "1",
+      "question": "What is solar dehydration?",
+      "answer": "Solar dehydration uses the sun’s energy to remove moisture from crops at low temperatures. This preserves nutrients and flavor while extending shelf life from days to months—without grid electricity or additives."
+    },
+    {
+      "id": "2",
+      "question": "What is the typical shelf life of your products?",
+      "answer": "Our dehydrated products typically have a shelf life of 2 months or more when stored in cool, dry conditions. Exact duration depends on the product and packaging."
+    },
+    {
+      "id": "3",
+      "question": "Do you work with smallholder farmers?",
+      "answer": "Yes. We partner with farmers and cooperatives to collect surplus produce at harvest. We offer fair pricing and transparent terms as part of our farmer-first approach."
+    },
+    {
+      "id": "4",
+      "question": "What is the minimum order quantity (MOQ)?",
+      "answer": "MOQs depend on the product and whether the order is domestic or export. Contact us with your requirements and we’ll provide a quote."
+    },
+    {
+      "id": "5",
+      "question": "Do you provide export documentation?",
+      "answer": "Yes. Export orders include the necessary documentation for customs and compliance, including certificates of analysis where required."
+    },
+    {
+      "id": "6",
+      "question": "Where do you operate?",
+      "answer": "We are based in Ghana and serve domestic and international markets. Our solar dehydration technology is designed to work wherever the sun shines."
+    }
+  ]
+}

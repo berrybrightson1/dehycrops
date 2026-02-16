@@ -1,0 +1,74 @@
+{
+  "phases": [
+    {
+      "id": "1",
+      "number": "01",
+      "title": "Sourcing & Collection",
+      "subtitle": "Where quality begins",
+      "description": "We partner directly with farmers at peak harvest, when produce is at its freshest. Our field teams work alongside agricultural cooperatives across Ghana to source surplus tomatoes, okra, chili, onions, and garlic before they reach the market or risk spoilage.",
+      "details": [
+        "Direct farmer partnerships with transparent, fair pricing",
+        "Harvest-time collection to capture peak freshness",
+        "Initial quality screening at the source",
+        "Traceability from farm to final product"
+      ],
+      "icon": "Truck"
+    },
+    {
+      "id": "2",
+      "number": "02",
+      "title": "Quality Inspection & Sorting",
+      "subtitle": "Only the best make the cut",
+      "description": "Every batch passes through our quality control station. We sort by size, color, and condition—rejecting anything that does not meet our standards. This step ensures consistency in every bag we produce and protects the reputation of both our farmers and our buyers.",
+      "details": [
+        "Multi-stage visual and manual inspection",
+        "Grading by size, color, and defect rate",
+        "Documentation for traceability and compliance",
+        "Rejected produce returned for local use or composting"
+      ],
+      "icon": "CheckCircle2"
+    },
+    {
+      "id": "3",
+      "number": "03",
+      "title": "Solar-Powered Dehydration",
+      "subtitle": "Preservation without compromise",
+      "description": "Our solar dehydration units operate at low temperatures, gently removing moisture while locking in nutrients and flavor. No grid dependency. No emissions. Just clean, sustainable preservation that extends shelf life from days to months without additives or preservatives.",
+      "details": [
+        "Low-temperature drying preserves vitamins and minerals",
+        "100% solar-powered—zero fossil fuel use",
+        "Batch tracking for consistent moisture levels",
+        "Typical cycle: 24–72 hours depending on crop and weather"
+      ],
+      "icon": "Sun"
+    },
+    {
+      "id": "4",
+      "number": "04",
+      "title": "Processing & Packaging",
+      "subtitle": "Ready for the world",
+      "description": "Dehydrated produce is processed into the form our buyers need—slices, flakes, powders—then packaged in food-grade materials. Labels include batch codes, origin, and best-before dates. Export orders receive documentation for customs and compliance.",
+      "details": [
+        "Cutting, grinding, or flaking to specification",
+        "Food-grade, moisture-resistant packaging",
+        "Labeling with batch ID, origin, and shelf life",
+        "Export documentation and certificates of analysis"
+      ],
+      "icon": "Package"
+    },
+    {
+      "id": "5",
+      "number": "05",
+      "title": "Storage & Distribution",
+      "subtitle": "From our facility to your door",
+      "description": "Finished products are stored in climate-controlled conditions until dispatch. We work with logistics partners to deliver to wholesalers, retailers, and food manufacturers—locally and internationally. Every shipment is tracked and insured.",
+      "details": [
+        "Climate-controlled storage to maintain quality",
+        "Domestic and international shipping",
+        "Order tracking and delivery confirmation",
+        "Flexible minimum order quantities for B2B"
+      ],
+      "icon": "Globe"
+    }
+  ]
+}
