@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { MapPin, Phone, MessageCircle, Mail, Clock, Send, ArrowRight } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Send, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useContact } from "@/components/layout/layout-client";
 import { PageHero } from "@/components/sections/page-hero";
@@ -25,14 +25,8 @@ const contactInfo = [
   {
     icon: Phone,
     label: "Phone",
-    value: "054 605 9061",
-    href: "tel:+233546059061",
-  },
-  {
-    icon: MessageCircle,
-    label: "WhatsApp",
-    value: "054 605 9061",
-    href: "https://wa.me/233546059061",
+    value: "+1 775 351 9476",
+    href: "tel:+17753519476",
   },
 ];
 
@@ -45,6 +39,8 @@ export default function ContactPage() {
         label="Contact Us"
         title="Get in Touch"
         description="Have questions about our services, products, or partnerships? We would love to hear from you. Send us a message or reach out directly."
+        backHref="/"
+        backLabel="Back to Home"
       />
 
       <section className="border-y border-dehy-brown/10 bg-white py-16 sm:py-24">
@@ -90,7 +86,7 @@ export default function ContactPage() {
                   <span className="font-semibold text-dehy-green">Response Time</span>
                 </div>
                 <p className="mt-2 text-sm text-dehy-green/80">
-                  All enquiries go to dehycrops@gmail.com or WhatsApp (054 605 9061). We typically respond within 24 hours.
+                  All enquiries go to dehycrops@gmail.com or call +1 775 351 9476. We typically respond within 24 hours.
                 </p>
               </div>
 

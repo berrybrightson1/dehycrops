@@ -88,10 +88,6 @@ export default function GalleryPage() {
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   />
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-dehy-green/90 to-transparent p-4">
-                    <p className="text-sm font-medium text-dehy-cream">{img.alt}</p>
-                    <p className="text-xs text-dehy-cream/80">{img.category}</p>
-                  </div>
                 </motion.button>
               ))}
             </AnimatePresence>

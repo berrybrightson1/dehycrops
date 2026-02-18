@@ -7,6 +7,7 @@ import { User, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/sections/page-hero";
 import { ExpandableText } from "@/components/ui/expandable-text";
+import { MobileExpandList } from "@/components/ui/mobile-expand-list";
 import { cardClasses, cn } from "@/lib/utils";
 import teamData from "@/data/team.json";
 
@@ -19,10 +20,14 @@ export default function TeamPage() {
         description="Experts in agriculture, solar energy, finance, and sustainability."
       />
 
-      <section className="border-y border-dehy-brown/10 bg-white py-16 sm:py-24">
+      <section className="border-y border-dehy-brown/10 bg-white py-10 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {teamData.team.map((member, i) => (
+          <MobileExpandList
+            items={teamData.team}
+            initialCount={2}
+            expandLabel="View all team"
+            gridClassName="grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
+            renderItem={(member, i) => (
               <motion.div
                 key={member.id}
                 initial={{ opacity: 0, y: 20 }}
@@ -62,12 +67,12 @@ export default function TeamPage() {
                   )}
                 </div>
               </motion.div>
-            ))}
-          </div>
+            )}
+          />
         </div>
       </section>
 
-      <section className="bg-dehy-green/5 py-16 sm:py-24">
+      <section className="bg-dehy-green/5 py-10 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

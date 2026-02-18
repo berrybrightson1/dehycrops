@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Truck, CheckCircle2, Sun, Package, Globe, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ReadMoreModal } from "@/components/ui/read-more-modal";
+import { MobileExpandList } from "@/components/ui/mobile-expand-list";
 import processData from "@/data/process.json";
 import { cardClasses, cn } from "@/lib/utils";
 import { scrollReveal, scrollRevealLeft, viewport } from "@/lib/motion";
@@ -25,7 +26,7 @@ export function ProcessPreview() {
   const [readMorePhase, setReadMorePhase] = useState<Phase | null>(null);
 
   return (
-    <section className="relative overflow-hidden bg-[#FAF7F0] py-16 sm:py-20">
+    <section className="relative overflow-hidden bg-[#FAF7F0] py-10 sm:py-20">
       {/* Subtle texture / depth */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(26,77,46,0.06),transparent)]" aria-hidden />
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-dehy-green/10 to-transparent" aria-hidden />
@@ -61,8 +62,12 @@ export function ProcessPreview() {
           </Button>
         </motion.div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:gap-8">
-          {phases.map((phase, i) => {
+        <MobileExpandList
+          items={phases}
+          initialCount={2}
+          expandLabel="View full process"
+          gridClassName="grid gap-6 sm:grid-cols-2 lg:gap-8"
+          renderItem={(phase, i) => {
             const Icon = iconMap[phase.icon as keyof typeof iconMap] || CheckCircle2;
             return (
               <motion.article
@@ -76,8 +81,8 @@ export function ProcessPreview() {
               >
                 <div className="flex gap-4">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-dehy-lime text-base font-bold text-dehy-green shadow-[0_2px_8px_rgba(140,198,63,0.35)]">
-                      {phase.number}
-                    </div>
+                    {phase.number}
+                  </div>
                   <div className="min-w-0 flex-1 pt-0.5">
                     <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-lg bg-dehy-green/8 text-dehy-green transition-colors group-hover:bg-dehy-lime/20">
                       <Icon className="h-4 w-4" strokeWidth={2} />
@@ -102,8 +107,8 @@ export function ProcessPreview() {
                 </div>
               </motion.article>
             );
-          })}
-        </div>
+          }}
+        />
       </div>
 
       {readMorePhase && (

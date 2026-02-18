@@ -2,10 +2,17 @@
 
 import { motion } from "framer-motion";
 import { Quote, Star, User } from "lucide-react";
+import { MobileExpandList } from "@/components/ui/mobile-expand-list";
 import { cardClasses, cn } from "@/lib/utils";
 import { scrollReveal, viewport } from "@/lib/motion";
 
 const testimonials = [
+  {
+    quote:
+      "Having a three-in-one solution to this devastating challenge of post-harvest losses will be a game changer in our agriculture process. Having a one-stop facility where we can either dehydrate, use the cold storage facility, and also utilize the solar cold van to transport our produce will mean more cash in our pocket and less wastage.",
+    author: "Mr. Kwaku Dankwah",
+    role: "Tomato and cashew farmer with over 90 acres of land in Akomadan",
+  },
   {
     quote:
       "Dehy Crops helped us preserve our tomato surplus. What would have been waste is now income.",
@@ -32,7 +39,7 @@ function StarRating() {
 
 export function Testimonials() {
   return (
-    <section className="bg-white py-24 sm:py-32">
+    <section className="bg-white py-12 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={scrollReveal}
@@ -41,15 +48,20 @@ export function Testimonials() {
           viewport={viewport}
           className="text-center"
         >
-          <h2 className="font-display text-3xl font-bold tracking-tight text-dehy-green sm:text-4xl">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-dehy-green sm:text-4xl">
             Trusted By 100+ Customers
           </h2>
-          <p className="mt-2 text-lg text-dehy-green/80">
+          <p className="mt-2 text-base text-dehy-green/80 sm:text-lg">
             What partners say about us
           </p>
         </motion.div>
-        <div className="mt-16 grid gap-8 md:grid-cols-2">
-          {testimonials.map((t, i) => (
+        <MobileExpandList
+          items={testimonials}
+          initialCount={1}
+          expandLabel="View 2 more testimonials"
+          className="mt-10 sm:mt-16"
+          gridClassName="grid gap-8 md:grid-cols-3"
+          renderItem={(t, i) => (
             <motion.div
               key={i}
               variants={scrollReveal}
@@ -60,7 +72,7 @@ export function Testimonials() {
               className={cn("relative p-6 sm:p-8", cardClasses)}
             >
               <Quote className="absolute left-6 top-6 h-14 w-14 text-dehy-lime/25" />
-              <p className="relative text-lg leading-relaxed text-dehy-green/90">
+              <p className="relative text-base leading-relaxed text-dehy-green/90 sm:text-lg">
                 &ldquo;{t.quote}&rdquo;
               </p>
               <div className="mt-4">
@@ -76,8 +88,8 @@ export function Testimonials() {
                 </div>
               </div>
             </motion.div>
-          ))}
-        </div>
+          )}
+        />
       </div>
     </section>
   );

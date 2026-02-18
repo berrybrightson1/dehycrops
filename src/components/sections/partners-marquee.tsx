@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Marquee } from "@/components/ui/marquee";
 import { cardClasses, cn } from "@/lib/utils";
@@ -27,11 +28,26 @@ export function PartnersMarquee() {
         {partners.map((partner) => (
           <div
             key={partner.id}
-            className={cn("flex shrink-0 items-center justify-center px-10 py-5", cardClasses)}
+            className={cn(
+              "flex shrink-0 items-center justify-center px-10 py-5",
+              cardClasses
+            )}
           >
-            <span className="whitespace-nowrap text-sm font-medium text-dehy-green/70">
-              {partner.name}
-            </span>
+            {(partner as { logo?: string | null }).logo ? (
+              <div className="relative h-12 w-32 sm:h-14 sm:w-40">
+                <Image
+                  src={(partner as { logo: string }).logo}
+                  alt={partner.name}
+                  fill
+                  className="object-contain object-center"
+                  sizes="160px"
+                />
+              </div>
+            ) : (
+              <span className="whitespace-nowrap text-sm font-medium text-dehy-green/70">
+                {partner.name}
+              </span>
+            )}
           </div>
         ))}
       </Marquee>

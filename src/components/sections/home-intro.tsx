@@ -27,9 +27,9 @@ const pillars = [
 
 export function HomeIntro() {
   return (
-    <section className="bg-dehy-cream/50 py-16 sm:py-24">
+    <section className="bg-dehy-cream/50 py-10 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-10">
           <motion.div
             variants={scrollRevealLeft}
             initial="hidden"
@@ -43,11 +43,11 @@ export function HomeIntro() {
             <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-dehy-green sm:text-3xl">
               From farm to market—turning surplus into value
             </h2>
-            <p className="mt-5 text-dehy-green/80">
+            <p className="mt-4 text-dehy-green/80 sm:mt-5">
               We partner with farmers to preserve crops before they spoil, using solar dehydration. 
               Less waste, more income, and premium dried products for buyers worldwide.
             </p>
-            <Button asChild size="lg" className="mt-8 gap-2 bg-dehy-green text-dehy-cream hover:bg-dehy-green/90">
+            <Button asChild size="lg" className="mt-6 gap-2 bg-dehy-green text-dehy-cream hover:bg-dehy-green/90 sm:mt-8">
               <Link href="/services">
                 Explore our services
                 <ArrowRight className="h-4 w-4" />
@@ -61,7 +61,7 @@ export function HomeIntro() {
             viewport={viewport}
             className="lg:col-span-7"
           >
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
               {pillars.map((pillar, i) => {
                 const Icon = pillar.icon;
                 return (
@@ -72,13 +72,13 @@ export function HomeIntro() {
                     whileInView="visible"
                     viewport={viewport}
                     custom={i}
-                    className={cn("p-5", cardClasses)}
+                    className={cn("p-4 sm:p-5", cardClasses)}
                   >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-dehy-lime/20">
-                      <Icon className="h-5 w-5 text-dehy-green" />
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-dehy-lime/20 sm:h-10 sm:w-10">
+                      <Icon className="h-4 w-4 text-dehy-green sm:h-5 sm:w-5" />
                     </div>
-                    <h3 className="mt-4 font-semibold text-dehy-green">{pillar.title}</h3>
-                    <p className="mt-1.5 text-sm text-dehy-green/75">{pillar.description}</p>
+                    <h3 className="mt-3 text-sm font-semibold text-dehy-green sm:mt-4 sm:text-base">{pillar.title}</h3>
+                    <p className="mt-1 text-xs leading-snug text-dehy-green/75 sm:mt-1.5 sm:text-sm">{pillar.description}</p>
                   </motion.div>
                 );
               })}

@@ -53,83 +53,124 @@ export function HeroSlider() {
   };
 
   return (
-    <section className="relative -mt-16 h-[calc(85vh+4rem)] min-h-[calc(500px+4rem)] overflow-hidden pt-16">
+    <section
+      className="relative -mt-16 overflow-hidden pt-16 min-h-[75vh] sm:min-h-[80vh] lg:min-h-[85vh] max-h-[90vh]"
+      aria-label="Hero carousel"
+    >
       {/* Full-screen background images */}
       <AnimatePresence mode="wait">
         <motion.div
           key={index}
-          initial={{ opacity: 0, x: "100%" }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: "-100%" }}
-          transition={{ duration: 0.5 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.45 }}
           className="absolute inset-0 bg-dehy-green"
         >
           <Image
             src={slide.image}
             alt=""
             fill
-            className="object-cover"
+            className="object-cover object-center"
             priority={index === 0}
             sizes="100vw"
             onError={(e) => {
               (e.target as HTMLImageElement).style.display = "none";
             }}
           />
-          {/* Dark overlay over slider images – reduced so images remain visible */}
+          {/* Overlay: stronger on left for text, lighter on right so image shows (desktop) */}
           <div
-            className="absolute inset-0 bg-dehy-green/50"
+            className="absolute inset-0 bg-gradient-to-r from-dehy-green/95 from-0% via-dehy-green/75 via-45% to-dehy-green/55 to-100%"
             aria-hidden
           />
+          {/* Mobile: more even overlay for readability */}
           <div
-            className="absolute inset-0 bg-gradient-to-r from-dehy-green/80 via-dehy-green/65 to-dehy-green/50"
+            className="absolute inset-0 bg-dehy-green/40 sm:hidden"
             aria-hidden
           />
         </motion.div>
       </AnimatePresence>
 
-      {/* Decorative shape - leaf/circle in corner */}
-      <div className="pointer-events-none absolute bottom-0 left-0 z-[1] opacity-20" aria-hidden>
-        <svg width="280" height="280" viewBox="0 0 280 280" fill="none" className="h-48 w-48 sm:h-64 sm:w-64 lg:h-72 lg:w-72">
-          <circle cx="140" cy="140" r="120" stroke="currentColor" strokeWidth="1" className="text-dehy-lime" />
-          <circle cx="140" cy="140" r="80" stroke="currentColor" strokeWidth="0.5" className="text-dehy-lime" />
-          <path d="M140 20 Q200 80 180 140 Q160 200 140 260 Q120 200 100 140 Q80 80 140 20" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-dehy-lime" />
+      {/* Decorative shape - subtle on mobile */}
+      <div
+        className="pointer-events-none absolute bottom-0 left-0 z-[1] opacity-10 sm:opacity-20"
+        aria-hidden
+      >
+        <svg
+          width="280"
+          height="280"
+          viewBox="0 0 280 280"
+          fill="none"
+          className="h-36 w-36 sm:h-56 sm:w-56 lg:h-72 lg:w-72"
+        >
+          <circle
+            cx="140"
+            cy="140"
+            r="120"
+            stroke="currentColor"
+            strokeWidth="1"
+            className="text-dehy-lime"
+          />
+          <circle
+            cx="140"
+            cy="140"
+            r="80"
+            stroke="currentColor"
+            strokeWidth="0.5"
+            className="text-dehy-lime"
+          />
+          <path
+            d="M140 20 Q200 80 180 140 Q160 200 140 260 Q120 200 100 140 Q80 80 140 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="0.5"
+            className="text-dehy-lime"
+          />
         </svg>
       </div>
 
-      {/* Content overlay - left-aligned, balanced in page width */}
-      <div className="relative z-10 flex h-full flex-col items-center justify-center text-left">
+      {/* Content: left-aligned, responsive width */}
+      <div className="relative z-10 flex min-h-[75vh] sm:min-h-[80vh] lg:min-h-[85vh] flex-col justify-center py-12 sm:py-16 lg:py-20">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl">
+          <div className="max-w-xl lg:max-w-2xl">
             <AnimatePresence mode="wait">
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: 80 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -80 }}
-                transition={{ duration: 0.4 }}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -16 }}
+                transition={{ duration: 0.35 }}
+                className="flex flex-col"
               >
-                <span className="inline-block rounded-lg border-2 border-dehy-lime bg-dehy-cream/95 px-4 py-2 text-sm font-semibold text-dehy-green shadow-sm">
+                {/* Badge */}
+                <span className="inline-flex w-fit rounded-lg border-2 border-dehy-lime bg-dehy-cream/95 px-3 py-1.5 text-xs font-semibold text-dehy-green shadow-sm sm:px-4 sm:py-2 sm:text-sm">
                   {slide.label}
                 </span>
-                <h1 className="mt-6 font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
+
+                {/* Headline */}
+                <h1 className="mt-4 font-display text-3xl font-bold leading-[1.15] tracking-tight text-white sm:mt-5 sm:text-4xl md:text-5xl lg:text-6xl xl:text-6xl">
                   {Array.isArray(slide.headline)
                     ? slide.headline.map((line, i) => (
-                        <span key={i} className="block whitespace-nowrap">
+                        <span key={i} className="block">
                           {line}
                         </span>
                       ))
                     : slide.headline}
                 </h1>
-                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-dehy-cream">
+
+                {/* Description */}
+                <p className="mt-4 max-w-lg text-sm leading-relaxed text-dehy-cream/95 sm:mt-5 sm:text-base lg:text-lg">
                   {Array.isArray(slide.description)
                     ? slide.description.join(" ")
                     : slide.description}
                 </p>
-                <div className="mt-10 flex flex-wrap items-center gap-4">
+
+                {/* CTAs */}
+                <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
                   <Button
                     asChild
                     size="lg"
-                    className="gap-2 rounded-full bg-dehy-green px-8 text-white shadow-lg hover:bg-dehy-green/95"
+                    className="w-full gap-2 rounded-full bg-dehy-green px-6 py-6 text-base font-semibold text-white shadow-lg hover:bg-dehy-green/95 sm:w-auto sm:px-8 sm:py-6"
                   >
                     <Link href={slide.cta.href}>
                       {slide.cta.label}
@@ -142,7 +183,7 @@ export function HeroSlider() {
                         asChild
                         size="lg"
                         variant="outline"
-                        className="gap-2 rounded-full border-2 border-dehy-lime bg-transparent px-8 text-white hover:bg-dehy-lime/20 hover:text-white"
+                        className="w-full gap-2 rounded-full border-2 border-dehy-lime bg-transparent px-6 py-6 text-base font-semibold text-white hover:bg-dehy-lime/20 hover:text-white sm:w-auto sm:px-8"
                       >
                         <Link href={slide.ctaSecondary.href}>
                           {slide.ctaSecondary.label}
@@ -153,7 +194,7 @@ export function HeroSlider() {
                       <Button
                         size="lg"
                         variant="outline"
-                        className="gap-2 rounded-full border-2 border-dehy-lime bg-transparent px-8 text-white hover:bg-dehy-lime/20 hover:text-white"
+                        className="w-full gap-2 rounded-full border-2 border-dehy-lime bg-transparent px-6 py-6 text-base font-semibold text-white hover:bg-dehy-lime/20 hover:text-white sm:w-auto sm:px-8"
                         onClick={handleCtaSecondary}
                       >
                         {slide.ctaSecondary.label}
@@ -167,46 +208,63 @@ export function HeroSlider() {
         </div>
       </div>
 
-      {/* Navigation arrows */}
+      {/* Navigation arrows - touch-friendly on mobile */}
       <button
         onClick={prev}
         aria-label="Previous slide"
-        className="absolute left-4 top-1/2 z-10 -translate-y-1/2 rounded-full p-2 text-dehy-cream/80 transition-colors hover:bg-dehy-cream/10 hover:text-dehy-cream"
+        className="absolute left-2 top-1/2 z-10 -translate-y-1/2 rounded-full p-2.5 text-dehy-cream/80 transition-colors hover:bg-dehy-cream/10 hover:text-dehy-cream focus:outline-none focus:ring-2 focus:ring-dehy-lime/50 sm:left-4 sm:p-2"
       >
-        <ChevronLeft className="h-8 w-8 sm:h-10 sm:w-10" />
+        <ChevronLeft className="h-7 w-7 sm:h-9 sm:w-9" />
       </button>
       <button
         onClick={next}
         aria-label="Next slide"
-        className="absolute right-4 top-1/2 z-10 -translate-y-1/2 rounded-full p-2 text-dehy-cream/80 transition-colors hover:bg-dehy-cream/10 hover:text-dehy-cream"
+        className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-full p-2.5 text-dehy-cream/80 transition-colors hover:bg-dehy-cream/10 hover:text-dehy-cream focus:outline-none focus:ring-2 focus:ring-dehy-lime/50 sm:right-4 sm:p-2"
       >
-        <ChevronRight className="h-8 w-8 sm:h-10 sm:w-10" />
+        <ChevronRight className="h-7 w-7 sm:h-9 sm:w-9" />
       </button>
 
-      {/* Pause/Play */}
-      <button
-        type="button"
-        onClick={() => setPaused((p) => !p)}
-        aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-        className="absolute bottom-8 left-4 z-10 rounded-full p-2 text-dehy-cream/80 transition-colors hover:bg-dehy-cream/10 hover:text-dehy-cream"
-      >
-        {paused ? <Play className="h-5 w-5" /> : <Pause className="h-5 w-5" />}
-      </button>
+      {/* Bottom bar: play/pause + slide counter + dots */}
+      <div className="absolute bottom-0 left-0 right-0 z-10 flex items-center justify-between px-4 pb-6 sm:px-6 sm:pb-8">
+        <button
+          type="button"
+          onClick={() => setPaused((p) => !p)}
+          aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+          className="rounded-full p-2 text-dehy-cream/70 transition-colors hover:bg-dehy-cream/10 hover:text-dehy-cream"
+        >
+          {paused ? (
+            <Play className="h-5 w-5 sm:h-5 sm:w-5" />
+          ) : (
+            <Pause className="h-5 w-5 sm:h-5 sm:w-5" />
+          )}
+        </button>
 
-      {/* Dot indicators */}
-      <div className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 gap-2">
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setIndex(i)}
-            aria-label={`Go to slide ${i + 1}`}
-            className={`h-2 rounded-full transition-all ${
-              i === index
-                ? "w-8 bg-dehy-lime"
-                : "w-2 bg-dehy-cream/50 hover:bg-dehy-cream/70"
-            }`}
-          />
-        ))}
+        <div className="flex items-center gap-3">
+          <span
+            className="tabular-nums text-xs font-medium text-dehy-cream/70 sm:text-sm"
+            aria-hidden
+          >
+            {String(index + 1).padStart(2, "0")}/{String(slides.length).padStart(2, "0")}
+          </span>
+          <div className="flex gap-1.5 sm:gap-2">
+            {slides.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setIndex(i)}
+                aria-label={`Go to slide ${i + 1}`}
+                aria-current={i === index ? "true" : undefined}
+                className={`rounded-full transition-all focus:outline-none focus:ring-2 focus:ring-dehy-lime/50 focus:ring-offset-2 focus:ring-offset-transparent ${
+                  i === index
+                    ? "h-2 w-6 bg-dehy-lime sm:w-8"
+                    : "h-2 w-2 bg-dehy-cream/50 hover:bg-dehy-cream/70"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Spacer so center content is truly centered */}
+        <div className="w-9 sm:w-10" aria-hidden />
       </div>
     </section>
   );

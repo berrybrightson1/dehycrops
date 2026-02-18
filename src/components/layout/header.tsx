@@ -9,17 +9,27 @@ import { Menu, X, ChevronDown, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const navLinks = [
-  { href: "/services", label: "Services" },
-  { href: "/projects", label: "Projects" },
-  { href: "/gallery", label: "Media Gallery" },
-  { href: "/blog", label: "News" },
-  { href: "/contact", label: "Contact" },
-];
-
 const aboutDropdownLinks = [
   { href: "/about", label: "About Us" },
   { href: "/team", label: "Meet Our Team" },
+];
+
+const servicesDropdownLinks = [
+  { href: "/services", label: "Services" },
+  { href: "/shop", label: "Shop" },
+  { href: "/training", label: "Training" },
+  { href: "/research-innovation", label: "Research & Innovation" },
+];
+
+const companyDropdownLinks = [
+  { href: "/careers", label: "Careers" },
+  { href: "/app", label: "App" },
+];
+
+const navLinks = [
+  { href: "/gallery", label: "Media Gallery" },
+  { href: "/blog", label: "News" },
+  { href: "/contact", label: "Contact" },
 ];
 
 interface HeaderProps {
@@ -30,20 +40,28 @@ interface HeaderProps {
 export function Header({ onPartnerClick, onSearchClick }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [companyOpen, setCompanyOpen] = useState(false);
+  const aboutRef = useRef<HTMLDivElement>(null);
+  const servicesRef = useRef<HTMLDivElement>(null);
+  const companyRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setAboutOpen(false);
-      }
+      const target = e.target as Node;
+      if (aboutRef.current?.contains(target) || servicesRef.current?.contains(target) || companyRef.current?.contains(target)) return;
+      setAboutOpen(false);
+      setServicesOpen(false);
+      setCompanyOpen(false);
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const isAboutActive = pathname === "/about" || pathname === "/team";
+  const isServicesActive = ["/services", "/shop", "/training", "/research-innovation"].includes(pathname);
+  const isCompanyActive = pathname === "/careers" || pathname === "/app";
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-dehy-cream/10 bg-[#1A4D2E]" data-dark-bg>
@@ -74,7 +92,7 @@ export function Header({ onPartnerClick, onSearchClick }: HeaderProps) {
           </Link>
           <div
             className="relative"
-            ref={dropdownRef}
+            ref={aboutRef}
             onMouseEnter={() => setAboutOpen(true)}
             onMouseLeave={() => setAboutOpen(false)}
           >
@@ -103,6 +121,96 @@ export function Header({ onPartnerClick, onSearchClick }: HeaderProps) {
                       key={link.href}
                       href={link.href}
                       onClick={() => setAboutOpen(false)}
+                      className={cn(
+                        "block px-4 py-2.5 text-sm font-medium transition-colors",
+                        pathname === link.href
+                          ? "bg-dehy-lime/20 text-dehy-lime"
+                          : "text-dehy-cream/90 hover:bg-dehy-cream/10 hover:text-dehy-cream"
+                      )}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+          <div
+            className="relative"
+            ref={servicesRef}
+            onMouseEnter={() => setServicesOpen(true)}
+            onMouseLeave={() => setServicesOpen(false)}
+          >
+            <button
+              type="button"
+              onClick={() => setServicesOpen((o) => !o)}
+              className={cn(
+                "flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors lg:px-4",
+                isServicesActive ? "text-dehy-lime font-semibold" : "text-dehy-cream/90 hover:bg-dehy-cream/10 hover:text-dehy-cream"
+              )}
+            >
+              Services
+              <ChevronDown className={cn("h-4 w-4 transition-transform", servicesOpen && "rotate-180")} />
+            </button>
+            <AnimatePresence>
+              {servicesOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.15 }}
+                  className="absolute left-0 top-full z-50 mt-1 min-w-[200px] rounded-lg border border-dehy-cream/10 bg-dehy-green py-1 shadow-xl"
+                >
+                  {servicesDropdownLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setServicesOpen(false)}
+                      className={cn(
+                        "block px-4 py-2.5 text-sm font-medium transition-colors",
+                        pathname === link.href
+                          ? "bg-dehy-lime/20 text-dehy-lime"
+                          : "text-dehy-cream/90 hover:bg-dehy-cream/10 hover:text-dehy-cream"
+                      )}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+          <div
+            className="relative"
+            ref={companyRef}
+            onMouseEnter={() => setCompanyOpen(true)}
+            onMouseLeave={() => setCompanyOpen(false)}
+          >
+            <button
+              type="button"
+              onClick={() => setCompanyOpen((o) => !o)}
+              className={cn(
+                "flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors lg:px-4",
+                isCompanyActive ? "text-dehy-lime font-semibold" : "text-dehy-cream/90 hover:bg-dehy-cream/10 hover:text-dehy-cream"
+              )}
+            >
+              Company
+              <ChevronDown className={cn("h-4 w-4 transition-transform", companyOpen && "rotate-180")} />
+            </button>
+            <AnimatePresence>
+              {companyOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.15 }}
+                  className="absolute left-0 top-full z-50 mt-1 min-w-[180px] rounded-lg border border-dehy-cream/10 bg-dehy-green py-1 shadow-xl"
+                >
+                  {companyDropdownLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setCompanyOpen(false)}
                       className={cn(
                         "block px-4 py-2.5 text-sm font-medium transition-colors",
                         pathname === link.href
@@ -220,8 +328,42 @@ export function Header({ onPartnerClick, onSearchClick }: HeaderProps) {
                   </motion.div>
                 ))}
               </div>
+              <div className="border-t border-dehy-cream/20 pt-2">
+                <p className="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-dehy-cream/60">Services</p>
+                {servicesDropdownLinks.map((link, i) => (
+                  <motion.div key={link.href} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: (3 + i) * 0.05 }}>
+                    <Link
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        "block rounded-lg px-4 py-3 pl-8 text-base font-medium transition-colors",
+                        pathname === link.href ? "bg-dehy-lime/25 text-dehy-lime font-semibold" : "text-dehy-cream/90 hover:bg-dehy-cream/10"
+                      )}
+                    >
+                      {link.label}
+                    </Link>
+                  </motion.div>
+                ))}
+              </div>
+              <div className="border-t border-dehy-cream/20 pt-2">
+                <p className="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-dehy-cream/60">Company</p>
+                {companyDropdownLinks.map((link, i) => (
+                  <motion.div key={link.href} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: (7 + i) * 0.05 }}>
+                    <Link
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        "block rounded-lg px-4 py-3 pl-8 text-base font-medium transition-colors",
+                        pathname === link.href ? "bg-dehy-lime/25 text-dehy-lime font-semibold" : "text-dehy-cream/90 hover:bg-dehy-cream/10"
+                      )}
+                    >
+                      {link.label}
+                    </Link>
+                  </motion.div>
+                ))}
+              </div>
               {navLinks.map((link, i) => (
-                <motion.div key={link.href} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: (3 + i) * 0.05 }}>
+                <motion.div key={link.href} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: (9 + i) * 0.05 }}>
                   <Link
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
@@ -238,7 +380,7 @@ export function Header({ onPartnerClick, onSearchClick }: HeaderProps) {
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: (3 + navLinks.length) * 0.05 }}
+                  transition={{ delay: (12 + navLinks.length) * 0.05 }}
                   className="mt-4 px-4"
                 >
                   <Button
@@ -257,7 +399,7 @@ export function Header({ onPartnerClick, onSearchClick }: HeaderProps) {
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: (4 + navLinks.length) * 0.05 }}
+                transition={{ delay: (13 + navLinks.length) * 0.05 }}
                 className="mt-2 px-4"
               >
                 <Button

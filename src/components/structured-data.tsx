@@ -10,7 +10,7 @@ const organizationSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     email: "dehycrops@gmail.com",
-    telephone: "+233546059061",
+    telephone: "+17753519476",
     contactType: "customer service",
     areaServed: "GH",
   },

@@ -24,7 +24,7 @@ Suggestions for taking the Dehy Crops site to production.
 
 ## 2. **Forms & contact**
 
-- [ ] **Contact form**: Connect the contact form to a real backend (e.g. Resend, SendGrid, Formspree, or your own API) so submissions are emailed or stored.
+- [ ] **Contact form**: The form is already wired to **Resend** (`/api/contact`). To send mail **directly** (no email client): set `RESEND_API_KEY` and `CONTACT_TO_EMAIL` in `.env.local` (see `.env.example`). Without these, the form falls back to opening the user’s mail app (mailto).
 - [ ] **Newsletter**: Wire the footer newsletter to a real provider (e.g. Mailchimp, ConvertKit, Resend) and handle double opt-in and privacy copy where required.
 - [ ] **Spam**: Add reCAPTCHA or similar to contact/newsletter forms to reduce spam and abuse.
 

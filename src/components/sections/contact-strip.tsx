@@ -5,7 +5,7 @@ import { Phone, Mail, MapPin } from "lucide-react";
 
 export function ContactStrip() {
   return (
-    <section className="bg-dehy-lime/25 py-10 sm:py-12">
+    <section className="bg-dehy-lime/25 py-6 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 text-center sm:grid-cols-3 sm:text-left">
           <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-4">
@@ -15,10 +15,10 @@ export function ContactStrip() {
             <div>
               <p className="text-sm font-medium text-dehy-green/80">Call Us</p>
               <a
-                href="tel:+233546059061"
+                href="tel:+17753519476"
                 className="font-semibold text-dehy-green transition-colors hover:text-dehy-green/80"
               >
-                054 605 9061
+                +1 775 351 9476
               </a>
             </div>
           </div>

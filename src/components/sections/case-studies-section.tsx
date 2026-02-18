@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, TrendingUp, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ReadMoreModal } from "@/components/ui/read-more-modal";
+import { MobileExpandList } from "@/components/ui/mobile-expand-list";
 import { cardClasses, cn } from "@/lib/utils";
 import caseStudiesData from "@/data/case-studies.json";
 
@@ -13,9 +14,10 @@ type Study = (typeof caseStudiesData.caseStudies)[0];
 
 export function CaseStudiesSection() {
   const [readMoreStudy, setReadMoreStudy] = useState<Study | null>(null);
+  const studies = caseStudiesData.caseStudies;
 
   return (
-    <section className="border-y border-dehy-brown/10 bg-white py-16 sm:py-24">
+    <section className="border-y border-dehy-brown/10 bg-white py-12 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -28,11 +30,16 @@ export function CaseStudiesSection() {
             Success stories
           </h2>
         </motion.div>
-        <p className="mt-4 max-w-2xl text-dehy-green/80">
+        <p className="mt-3 max-w-2xl text-sm text-dehy-green/80 sm:mt-4 sm:text-base">
           How farmers and buyers are turning surplus into value with solar dehydration.
         </p>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {caseStudiesData.caseStudies.map((study, i) => (
+        <MobileExpandList
+          items={studies}
+          initialCount={1}
+          expandLabel="View 2 more stories"
+          className="mt-10 sm:mt-12"
+          gridClassName="grid gap-6 md:grid-cols-3"
+          renderItem={(study, i) => (
             <motion.article
               key={study.id}
               initial={{ opacity: 0, y: 20 }}
@@ -61,8 +68,8 @@ export function CaseStudiesSection() {
                 </Button>
               </div>
             </motion.article>
-          ))}
-        </div>
+          )}
+        />
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}

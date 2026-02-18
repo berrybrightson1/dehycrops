@@ -7,7 +7,7 @@ import certificationsData from "@/data/certifications.json";
 
 export function CertificationsSection() {
   return (
-    <section className="bg-dehy-green/5 py-16 sm:py-24">
+    <section className="bg-dehy-green/5 py-10 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

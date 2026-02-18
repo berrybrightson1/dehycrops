@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ReadMoreModal } from "@/components/ui/read-more-modal";
+import { MobileExpandList } from "@/components/ui/mobile-expand-list";
 import productsData from "@/data/products.json";
 import { cardClasses, cn } from "@/lib/utils";
 import { scrollReveal, scrollRevealLeft, viewport } from "@/lib/motion";
@@ -17,7 +18,7 @@ export function FeaturedProducts() {
   const [readMoreProduct, setReadMoreProduct] = useState<(typeof products)[0] | null>(null);
 
   return (
-    <section className="bg-dehy-cream/60 py-24 sm:py-32">
+    <section className="bg-dehy-cream/60 py-12 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={scrollRevealLeft}
@@ -27,17 +28,21 @@ export function FeaturedProducts() {
           className="flex items-center gap-3"
         >
           <span className="h-1 w-12 rounded-full bg-dehy-lime" aria-hidden />
-          <h2 className="font-display text-3xl font-bold tracking-tight text-dehy-green sm:text-4xl">
-            Recently Completed Project
+          <h2 className="font-display text-2xl font-bold tracking-tight text-dehy-green sm:text-4xl">
+            Buy Nutritious Dehydrated Products from Us
           </h2>
         </motion.div>
-        <p className="mt-4 max-w-2xl text-lg text-dehy-green/80">
+        <p className="mt-3 max-w-2xl text-base text-dehy-green/80 sm:mt-4 sm:text-lg">
           Premium dehydrated ingredients for global markets. Export quality, long shelf life, consistent flavor.
         </p>
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {products.map((product, i) => {
+        <MobileExpandList
+          items={products}
+          initialCount={2}
+          expandLabel="View 2 more products"
+          className="mt-10 sm:mt-16"
+          gridClassName="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          renderItem={(product, i) => {
             const slug = (product as { slug?: string }).slug ?? product.id;
-            const fullWriteup = (product as { fullWriteup?: string }).fullWriteup;
             return (
               <motion.div
                 key={product.id}
@@ -77,8 +82,8 @@ export function FeaturedProducts() {
                 </div>
               </motion.div>
             );
-          })}
-        </div>
+          }}
+        />
         <motion.div
           variants={scrollReveal}
           initial="hidden"
@@ -87,7 +92,7 @@ export function FeaturedProducts() {
           className="mt-10"
         >
           <Button asChild variant="outline" size="sm" className="gap-2">
-            <Link href="/projects">
+            <Link href="/shop">
               View All
               <ArrowRight className="h-4 w-4" />
             </Link>

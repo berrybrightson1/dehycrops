@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { Leaf, Zap, Sun, Globe, Heart, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Leaf, Zap, Sun, Globe, Heart, ArrowRight, CheckCircle2, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CertificationsSection } from "@/components/sections/certifications-section";
 import { cardClasses, cn } from "@/lib/utils";
@@ -43,7 +43,7 @@ const values = [
 export default function AboutPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-dehy-green py-20 sm:py-28" data-dark-bg>
+      <section className="relative overflow-hidden bg-dehy-green py-12 sm:py-28" data-dark-bg>
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_30%_20%,rgba(140,198,63,0.12),transparent_50%)]" aria-hidden />
         <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-dehy-lime/20 to-transparent" aria-hidden />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -64,7 +64,7 @@ export default function AboutPage() {
                 </h1>
               </div>
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-dehy-cream/90">
-                Dehy Crops was founded to combat post-harvest loss. We turn surplus into value through solar-powered dehydration.
+                Dehy Crops uses advanced solar technologies to solve food and vegetable waste. This project will break new ground in the agricultural sector for national and international recognition. We specialize in utilizing solar technologies to dry crops efficiently and effectively.
               </p>
             </motion.div>
             <motion.div
@@ -84,7 +84,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-dehy-green py-16 sm:py-24" data-dark-bg>
+      <section className="bg-dehy-green py-10 sm:py-24" data-dark-bg>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <motion.div
@@ -116,7 +116,7 @@ export default function AboutPage() {
                 We&apos;re Best Agriculture & Organic Farms
               </h2>
               <p className="mt-6 max-w-lg text-lg leading-relaxed text-dehy-cream/85">
-                Our approach combines traditional agricultural wisdom with modern solar technology. The result: less waste, more value, and a sustainable supply chain.
+                With a solid team comprising individuals with knowledge in Agriculture, Accounting, Statistics, Economics, and Industrial Research, a new future in agriculture with renewable energy sources is being brought to light. Dehy Crops is a subsidiary of B-X Squared Solar Systems, a solar-powered company in Ghana, West Africa.
               </p>
               <ul className="mt-8 space-y-4">
                 {aboutBullets.map((item, i) => (
@@ -142,7 +142,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="mission" className="border-y border-dehy-brown/10 bg-white py-16 sm:py-24">
+      <section id="mission" className="border-y border-dehy-brown/10 bg-white py-10 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <motion.div
@@ -180,7 +180,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-dehy-green/5 py-16 sm:py-24">
+      <section className="bg-dehy-green/5 py-10 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -193,7 +193,7 @@ export default function AboutPage() {
               Impact at a Glance
             </h2>
           </motion.div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:mt-12 sm:gap-6 sm:grid-cols-3">
             {stats.map((stat, i) => (
               <motion.div
                 key={stat.label}
@@ -201,20 +201,20 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className={cn("p-8", cardClasses)}
+                className={cn("p-5 sm:p-8", cardClasses)}
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-dehy-lime/15">
-                  <stat.icon className="h-7 w-7 text-dehy-lime" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-dehy-lime/15 sm:h-14 sm:w-14">
+                  <stat.icon className="h-6 w-6 text-dehy-lime sm:h-7 sm:w-7" />
                 </div>
-                <p className="mt-6 text-3xl font-bold text-dehy-green">{stat.value}</p>
-                <p className="mt-1 text-dehy-green/80">{stat.label}</p>
+                <p className="mt-4 text-2xl font-bold text-dehy-green sm:mt-6 sm:text-3xl">{stat.value}</p>
+                <p className="mt-1 text-sm text-dehy-green/80 sm:text-base">{stat.label}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="values" className="border-y border-dehy-brown/10 bg-white py-16 sm:py-24">
+      <section id="values" className="border-y border-dehy-brown/10 bg-white py-10 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -227,7 +227,7 @@ export default function AboutPage() {
               Our Values
             </h2>
           </motion.div>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:mt-12 sm:gap-8 md:grid-cols-3">
             {values.map((v, i) => (
               <motion.div
                 key={v.title}
@@ -235,12 +235,12 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className={cn("group relative overflow-hidden p-8", cardClasses)}
+                className={cn("group relative overflow-hidden p-5 sm:p-8", cardClasses)}
               >
                 <div className="absolute left-0 top-0 h-1 w-12 rounded-br bg-dehy-lime transition-all group-hover:w-16" />
-                <v.icon className="relative h-12 w-12 text-dehy-green transition-colors group-hover:text-dehy-lime" />
-                <h3 className="relative mt-6 font-semibold text-dehy-green">{v.title}</h3>
-                <p className="relative mt-3 text-dehy-green/80">{v.description}</p>
+                <v.icon className="relative h-10 w-10 text-dehy-green transition-colors group-hover:text-dehy-lime sm:h-12 sm:w-12" />
+                <h3 className="relative mt-4 font-semibold text-dehy-green sm:mt-6 sm:text-base">{v.title}</h3>
+                <p className="relative mt-2 text-sm text-dehy-green/80 sm:mt-3 sm:text-base">{v.description}</p>
               </motion.div>
             ))}
           </div>
@@ -249,7 +249,51 @@ export default function AboutPage() {
 
       <CertificationsSection />
 
-      <section className="bg-dehy-green py-16 sm:py-24" data-dark-bg>
+      <section className="border-y border-dehy-brown/10 bg-white py-10 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="flex items-center gap-3"
+          >
+            <span className="h-1 w-12 rounded-full bg-dehy-lime" />
+            <h2 className="font-display text-2xl font-bold text-dehy-green sm:text-3xl">
+              Awards & Recognitions
+            </h2>
+          </motion.div>
+          <p className="mt-4 max-w-2xl text-dehy-green/80">
+            Our work has been recognized by leading entrepreneurship and impact programs.
+          </p>
+          <div className="mt-8 grid gap-4 sm:mt-12 sm:gap-6 sm:grid-cols-2">
+            {[
+              { id: "sontag", href: "https://www.unr.edu/business/entrepreneurship/sontag-competition", title: "Finalists, 2024 Sontag Competition", subtitle: "University of Nevada, Reno — Sontag Entrepreneurship Competition" },
+              { id: "launch", href: "https://www.unr.edu/business/entrepreneurship/launch-nevada", title: "Winners, Launch Nevada 2025", subtitle: "Socially Responsible Business — University of Nevada, Reno" },
+            ].map((award) => (
+              <motion.a
+                key={award.id}
+                href={award.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className={cn("group flex items-start gap-3 p-4 sm:gap-4 sm:p-6", cardClasses)}
+              >
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-dehy-lime/20 sm:h-14 sm:w-14">
+                  <Award className="h-6 w-6 text-dehy-green sm:h-7 sm:w-7" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="font-semibold text-sm text-dehy-green group-hover:text-dehy-lime sm:text-base">{award.title}</h3>
+                  <p className="mt-0.5 text-xs text-dehy-green/80 sm:mt-1 sm:text-sm">{award.subtitle}</p>
+                </div>
+              </motion.a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-dehy-green py-10 sm:py-24" data-dark-bg>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-6">
             <div>

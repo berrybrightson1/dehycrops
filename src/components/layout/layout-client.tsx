@@ -45,7 +45,6 @@ export function LayoutClient({ children }: { children: React.ReactNode }) {
         open={contactOpen}
         onOpenChange={setContactOpen}
         defaultSubject={contactSubject}
-        submitToWhatsApp={contactSubject === "Partnership Inquiry"}
       />
       <SearchModal open={searchOpen} onOpenChange={setSearchOpen} />
     </ContactContext.Provider>

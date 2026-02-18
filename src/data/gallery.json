@@ -1,13 +1,21 @@
 {
   "categories": ["Solar Systems", "Processing", "Packaging", "Exhibitions"],
   "images": [
-    { "id": "1", "src": "/images/gallery/solar-1.jpg", "category": "Solar Systems", "alt": "Solar dehydration system" },
-    { "id": "2", "src": "/images/gallery/solar-2.jpg", "category": "Solar Systems", "alt": "Solar panels installation" },
-    { "id": "3", "src": "/images/gallery/processing-1.jpg", "category": "Processing", "alt": "Crop processing facility" },
-    { "id": "4", "src": "/images/gallery/processing-2.jpg", "category": "Processing", "alt": "Dehydration process" },
-    { "id": "5", "src": "/images/gallery/packaging-1.jpg", "category": "Packaging", "alt": "Product packaging" },
-    { "id": "6", "src": "/images/gallery/packaging-2.jpg", "category": "Packaging", "alt": "Export packaging" },
-    { "id": "7", "src": "/images/gallery/exhibition-1.jpg", "category": "Exhibitions", "alt": "Trade exhibition" },
-    { "id": "8", "src": "/images/gallery/exhibition-2.jpg", "category": "Exhibitions", "alt": "Industry event" }
+    {"id": "1", "src": "/images/gallery/solar-1.jpg", "category": "Solar Systems", "alt": "Solar dehydration system"},
+    {"id": "2", "src": "/images/gallery/solar-2.jpg", "category": "Solar Systems", "alt": "Solar panels installation"},
+    {"id": "3", "src": "/images/gallery/processing-1.jpg", "category": "Processing", "alt": "Crop processing facility"},
+    {"id": "4", "src": "/images/gallery/processing-2.jpg", "category": "Processing", "alt": "Dehydration process"},
+    {"id": "5", "src": "/images/gallery/packaging-1.jpg", "category": "Packaging", "alt": "Product packaging"},
+    {"id": "6", "src": "/images/gallery/packaging-2.jpg", "category": "Packaging", "alt": "Export packaging"},
+    {"id": "7", "src": "/images/gallery/exhibition-1.jpg", "category": "Exhibitions", "alt": "Trade exhibition"},
+    {"id": "8", "src": "/images/gallery/exhibition-2.jpg", "category": "Exhibitions", "alt": "Industry event"},
+    {"id": "9", "src": "/images/gallery/exhibition-3.jpg", "category": "Exhibitions", "alt": "Exhibition stand"},
+    {"id": "10", "src": "/images/gallery/exhibition-4.jpg", "category": "Exhibitions", "alt": "Event showcase"},
+    {"id": "11", "src": "/images/gallery/exhibition-5.jpg", "category": "Exhibitions", "alt": "Trade show"},
+    {"id": "12", "src": "/images/gallery/exhibition-6.jpg", "category": "Exhibitions", "alt": "Industry exhibition"},
+    {"id": "13", "src": "/images/gallery/exhibition-7.jpg", "category": "Exhibitions", "alt": "Dehy Crops at exhibition"},
+    {"id": "14", "src": "/images/gallery/exhibition-8.jpg", "category": "Exhibitions", "alt": "Exhibition presence"},
+    {"id": "15", "src": "/images/gallery/exhibition-9.jpg", "category": "Exhibitions", "alt": "Event display"},
+    {"id": "16", "src": "/images/gallery/exhibition-10.jpg", "category": "Exhibitions", "alt": "Exhibition booth"}
   ]
 }

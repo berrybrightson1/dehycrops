@@ -13,11 +13,13 @@ import {
   Truck,
   CheckCircle2,
   Globe,
+  Smartphone,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useContact } from "@/components/layout/layout-client";
 import { PageHero } from "@/components/sections/page-hero";
 import { ReadMoreModal } from "@/components/ui/read-more-modal";
+import { MobileExpandList } from "@/components/ui/mobile-expand-list";
 import { cardClasses, cn } from "@/lib/utils";
 import servicesData from "@/data/services.json";
 import productsData from "@/data/products.json";
@@ -46,7 +48,7 @@ export default function ServicesPage() {
         description="End-to-end solutions for farmers and buyers. From solar dehydration to bulk export, we support the full value chain with transparency, quality, and sustainability at every step."
       />
 
-      <section className="border-y border-dehy-brown/10 bg-white py-16 sm:py-24" id="services">
+      <section className="border-y border-dehy-brown/10 bg-white py-10 sm:py-24" id="services">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -62,11 +64,14 @@ export default function ServicesPage() {
           <p className="mt-4 max-w-2xl text-lg text-dehy-green/80">
             End-to-end solutions for farmers and buyers. Solar dehydration, processing, and export-ready supply.
           </p>
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {servicesData.services.map((service, i) => {
+          <MobileExpandList
+            items={servicesData.services}
+            initialCount={2}
+            expandLabel="View all services"
+            gridClassName="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+            renderItem={(service, i) => {
               const Icon = iconMap[service.icon as keyof typeof iconMap] || Package;
               const outcome = (service as { outcome?: string }).outcome;
-              const fullWriteup = (service as { fullWriteup?: string }).fullWriteup;
               return (
                 <motion.article
                   key={service.id}
@@ -102,12 +107,12 @@ export default function ServicesPage() {
                   </Button>
                 </motion.article>
               );
-            })}
-          </div>
+            }}
+          />
         </div>
       </section>
 
-      <section className="bg-dehy-green/5 py-16 sm:py-24" id="process">
+      <section className="bg-dehy-green/5 py-10 sm:py-24" id="process">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex items-center gap-3">
             <span className="h-1 w-12 rounded-full bg-dehy-lime" />
@@ -118,8 +123,12 @@ export default function ServicesPage() {
           <p className="mt-4 max-w-2xl text-dehy-green/80">
             Every product follows a rigorous, quality-controlled journey from harvest to premium, shelf-stable ingredients.
           </p>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {processData.phases.map((phase, i) => {
+          <MobileExpandList
+            items={processData.phases}
+            initialCount={2}
+            expandLabel="View full process"
+            gridClassName="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            renderItem={(phase, i) => {
               const Icon = iconMap[phase.icon as keyof typeof iconMap] || CheckCircle2;
               return (
                 <motion.div
@@ -160,12 +169,12 @@ export default function ServicesPage() {
                   </ul>
                 </motion.div>
               );
-            })}
-          </div>
+            }}
+          />
         </div>
       </section>
 
-      <section className="border-y border-dehy-brown/10 bg-white py-16 sm:py-24" id="products">
+      <section className="border-y border-dehy-brown/10 bg-white py-10 sm:py-24" id="products">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex items-center gap-3">
             <span className="h-1 w-12 rounded-full bg-dehy-lime" />
@@ -176,8 +185,12 @@ export default function ServicesPage() {
           <p className="mt-4 max-w-2xl text-dehy-green/80">
             Premium dehydrated ingredients for B2B and retail. Export quality, long shelf life, consistent flavor.
           </p>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {productsData.products.map((product, i) => {
+          <MobileExpandList
+            items={productsData.products}
+            initialCount={2}
+            expandLabel="View all products"
+            gridClassName="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+            renderItem={(product, i) => {
               const slug = (product as { slug?: string }).slug ?? product.id;
               return (
                 <Link key={product.id} href={`/services/products/${slug}`}>
@@ -205,12 +218,12 @@ export default function ServicesPage() {
                   </motion.div>
                 </Link>
               );
-            })}
-          </div>
+            }}
+          />
         </div>
       </section>
 
-      <section className="bg-dehy-green py-16 sm:py-24" data-dark-bg>
+      <section className="bg-dehy-green py-10 sm:py-24" data-dark-bg>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-6">
             <div>
@@ -231,6 +244,25 @@ export default function ServicesPage() {
               </Button>
             </div>
           </div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mt-16 rounded-2xl border-2 border-dashed border-dehy-lime/40 bg-dehy-lime/5 p-8 text-center sm:p-10"
+          >
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-dehy-lime/20">
+              <Smartphone className="h-8 w-8 text-dehy-green" />
+            </div>
+            <h3 className="mt-4 font-display text-xl font-semibold text-dehy-green sm:text-2xl">
+              Dehy Crops Mobile App — Coming Soon
+            </h3>
+            <p className="mt-2 max-w-xl mx-auto text-sm text-dehy-green/80">
+              We are building a mobile app to connect farmers, buyers, and our team. Track orders, get updates, and access our services on the go.
+            </p>
+            <Button asChild size="sm" className="mt-6 gap-2 bg-dehy-green text-dehy-cream hover:bg-dehy-green/90">
+              <Link href="/app">Learn more</Link>
+            </Button>
+          </motion.div>
         </div>
       </section>
 

@@ -11,7 +11,7 @@ const impactBgImage = "/images/hero/slide-2.webp";
 
 export function ImpactBanner() {
   return (
-    <section className="relative overflow-hidden py-24 sm:py-32" data-dark-bg>
+    <section className="relative overflow-hidden py-12 sm:py-32" data-dark-bg>
       <div className="absolute inset-0 bg-dehy-green">
         <Image
           src={impactBgImage}
