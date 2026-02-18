@@ -1,9 +1,9 @@
 {
   "partners": [
-    {"id": "1", "name": "BAF", "logo": "/images/partners/baf.png"},
-    {"id": "2", "name": "Brew", "logo": "/images/partners/brew.png"},
-    {"id": "3", "name": "B-X Squared Solar Systems", "logo": "/images/partners/bx2.png"},
-    {"id": "4", "name": "McGill", "logo": "/images/partners/McGill.png"},
-    {"id": "5", "name": "Rebry", "logo": "/images/partners/rebry.png"}
+    {"id": "1", "name": "BAF", "logo": "/images/Partners/baf.png"},
+    {"id": "2", "name": "Brew", "logo": "/images/Partners/brew.png"},
+    {"id": "3", "name": "B-X Squared Solar Systems", "logo": "/images/Partners/bx2.png"},
+    {"id": "4", "name": "McGill", "logo": "/images/Partners/McGill.png"},
+    {"id": "5", "name": "Rebry", "logo": "/images/Partners/rebry.png"}
   ]
 }
