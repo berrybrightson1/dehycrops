@@ -267,8 +267,8 @@ export default function AboutPage() {
           </p>
           <div className="mt-8 grid gap-4 sm:mt-12 sm:gap-6 sm:grid-cols-2">
             {[
-              { id: "sontag", href: "https://www.unr.edu/business/entrepreneurship/sontag-competition", title: "Finalists, 2024 Sontag Competition", subtitle: "University of Nevada, Reno — Sontag Entrepreneurship Competition" },
-              { id: "launch", href: "https://www.unr.edu/business/entrepreneurship/launch-nevada", title: "Winners, Launch Nevada 2025", subtitle: "Socially Responsible Business — University of Nevada, Reno" },
+              { id: "sontag", href: "https://www.unr.edu/business/initiatives/sontag", title: "Finalists, 2024 Sontag Competition", subtitle: "University of Nevada, Reno — Sontag Entrepreneurship Competition" },
+              { id: "launch", href: "https://www.unr.edu/nevada-today/news/2025/launchnevada-fall-2025", title: "Winners, Launch Nevada 2025", subtitle: "Socially Responsible Venture Award — University of Nevada, Reno" },
             ].map((award) => (
               <motion.a
                 key={award.id}
